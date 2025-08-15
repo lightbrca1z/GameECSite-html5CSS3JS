@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲーム一覧 - GameHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ヘッダー */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .nav-item a:hover {
+            color: #007bff;
+            background: #f8f9fa;
+        }
+
+        .nav-item a.active {
+            color: #007bff;
+            background: #e3f2fd;
+            font-weight: 600;
+        }
+
+        .nav-item a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .cart-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background: #0056b3;
+        }
+
+        /* メインコンテンツ */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ページタイトル */
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* ゲームカードグリッド */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #999;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .game-platform {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: #218838;
+        }
+
+        /* ページング機能のスタイル */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pagination {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .pagination li {
+            display: flex;
+        }
+
+        .pagination button {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button:hover {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .pagination button.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .pagination button:disabled {
+            background: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+            border-color: #ddd;
+        }
+
+        .pagination button:disabled:hover {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+
+        .page-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .items-per-page {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .items-per-page select {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* フィルター機能のスタイル */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .filter-group input[type="range"] {
+            width: 150px;
+        }
+
+        .price-display {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* ローディング状態 */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* フッター */
+        .footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+        }
+
+        /* ナビメニューのレスポンシブ調整 */
+        @media (max-width: 1200px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .nav-menu {
+                gap: 1.2rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                gap: 0.8rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                min-width: 250px;
+            }
+
+            .main {
+                padding: 1rem;
+            }
+
+            .game-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                justify-content: space-between;
+            }
+
+            .pagination-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">GameHub</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">ホーム</a></li>
+                <li class="nav-item"><a href="games.html">ゲーム</a></li>
+                <li class="nav-item"><a href="categories.html">カテゴリ</a></li>
+                <li class="nav-item"><a href="sale.html">セール</a></li>
+                <li class="nav-item"><a href="support.html">サポート</a></li>
+            </ul>
+            <div class="nav-actions">
+                <input type="text" class="search-box" placeholder="ゲームを検索..." id="searchBox">
+                <div class="auth-section">
+                    <!-- 認証情報はJavaScriptで動的に更新 -->
+                </div>
+                <button class="cart-btn" onclick="window.location.href='cart.html'">🛒 カート (0)</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <h1 class="page-title">ゲーム一覧</h1>
+        <p class="page-subtitle">100種類以上の豊富なゲームラインナップからお選びください</p>
+        
+        <!-- フィルター機能 -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="categoryFilter">カテゴリ:</label>
+                <select id="categoryFilter">
+                    <option value="">すべて</option>
+                    <option value="アクション">アクション</option>
+                    <option value="RPG">RPG</option>
+                    <option value="レーシング">レーシング</option>
+                    <option value="パズル">パズル</option>
+                    <option value="ストラテジー">ストラテジー</option>
+                    <option value="スポーツ">スポーツ</option>
+                    <option value="シミュレーション">シミュレーション</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="platformFilter">プラットフォーム:</label>
+                <select id="platformFilter">
+                    <option value="">すべて</option>
+                    <option value="PC">PC</option>
+                    <option value="PlayStation">PlayStation</option>
+                    <option value="Xbox">Xbox</option>
+                    <option value="Nintendo Switch">Nintendo Switch</option>
+                    <option value="Mobile">Mobile</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="priceFilter">価格範囲:</label>
+                <input type="range" id="priceFilter" min="0" max="10000" value="10000" step="500">
+                <span class="price-display">¥0 - ¥<span id="priceValue">10,000</span></span>
+            </div>
+            <div class="filter-group">
+                <label for="sortFilter">並び順:</label>
+                <select id="sortFilter">
+                    <option value="name">名前順</option>
+                    <option value="price-asc">価格: 安い順</option>
+                    <option value="price-desc">価格: 高い順</option>
+                    <option value="rating">評価順</option>
+                    <option value="newest">新着順</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ローディング表示 -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>ゲームを読み込み中...</p>
+        </div>
+
+        <!-- ゲームグリッド -->
+        <div class="game-grid" id="gameGrid">
+            <!-- ゲームカードはJavaScriptで動的に生成されます -->
+        </div>
+
+        <!-- ページング機能 -->
+        <div class="pagination-container">
+            <div class="items-per-page">
+                <label for="itemsPerPage">表示件数:</label>
+                <select id="itemsPerPage">
+                    <option value="12">12</option>
+                    <option value="24">24</option>
+                    <option value="48">48</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            
+            <div class="page-info">
+                <span id="pageInfo">1-12 / 100件</span>
+            </div>
+            
+            <ul class="pagination" id="pagination">
+                <!-- ページネーションボタンはJavaScriptで動的生成 -->
+            </ul>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GameHub</h3>
+                <ul>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">採用情報</a></li>
+                    <li><a href="#">プレスリリース</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サービス</h3>
+                <ul>
+                    <li><a href="#">ゲーム一覧</a></li>
+                    <li><a href="#">セール情報</a></li>
+                    <li><a href="#">プリオーダー</a></li>
+                    <li><a href="#">ギフトカード</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サポート</h3>
+                <ul>
+                    <li><a href="#">ヘルプセンター</a></li>
+                    <li><a href="#">返品・交換</a></li>
+                    <li><a href="#">配送について</a></li>
+                    <li><a href="#">よくある質問</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>フォローする</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GameHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // 100個のゲームデータを生成
+        const gameDatabase = [];
+        const gameCategories = ['アクション', 'RPG', 'レーシング', 'パズル', 'ストラテジー', 'スポーツ', 'シミュレーション'];
+        const platforms = ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobile'];
+        const gameIcons = ['🎮', '🏎️', '🗡️', '🧩', '🚀', '🏹', '⚔️', '🎯', '🏆', '🎲', '🔫', '🛡️'];
+        const gameNames = [
+            'アドベンチャークエスト', 'スピードレーサー', 'ファンタジーキングダム', 'マジックパズル', 'スペースバトル',
+            'アーチャーヒーロー', 'ドラゴンソード', 'レーシングマスター', 'パズルワールド', 'スターウォーズ',
+            'ナイトクエスト', 'サッカーチャンピオン', 'フライトシミュレーター', 'ゾンビハンター', 'カードバトル',
+            'タワーディフェンス', 'フィッシングマスター', 'クッキングシェフ', 'ダンシングスター', 'ミュージックビート'
+        ];
+
+        // ゲームデータを生成（一貫性のためにシードベースの生成を使用）
+        function seededRandom(seed) {
+            const x = Math.sin(seed) * 10000;
+            return x - Math.floor(x);
+        }
+
+        for (let i = 1; i <= 100; i++) {
+            // シードベースで一貫した結果を生成
+            const categorySeed = i * 7 + 13;
+            const platformSeed = i * 11 + 17;
+            const iconSeed = i * 13 + 19;
+            const nameSeed = i * 17 + 23;
+            const priceSeed = i * 19 + 29;
+            const ratingSeed = i * 23 + 31;
+
+            const category = gameCategories[Math.floor(seededRandom(categorySeed) * gameCategories.length)];
+            const platform = platforms[Math.floor(seededRandom(platformSeed) * platforms.length)];
+            const icon = gameIcons[Math.floor(seededRandom(iconSeed) * gameIcons.length)];
+            const baseName = gameNames[Math.floor(seededRandom(nameSeed) * gameNames.length)];
+            const price = Math.floor(seededRandom(priceSeed) * 8000) + 1000;
+            const rating = (seededRandom(ratingSeed) * 2 + 3).toFixed(1);
+            
+            gameDatabase.push({
+                id: i,
+                name: `${baseName} ${i}`,
+                category: category,
+                platform: platform,
+                price: price,
+                rating: parseFloat(rating),
+                icon: icon,
+                stars: '★'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating))
+            });
+        }
+
+        // ページング関連の変数
+        let currentPage = 1;
+        let itemsPerPage = 12;
+        let filteredGames = [...gameDatabase];
+
+        // DOM要素の取得
+        const gameGrid = document.getElementById('gameGrid');
+        const pagination = document.getElementById('pagination');
+        const pageInfo = document.getElementById('pageInfo');
+        const loading = document.getElementById('loading');
+
+        // フィルター要素
+        const categoryFilter = document.getElementById('categoryFilter');
+        const platformFilter = document.getElementById('platformFilter');
+        const priceFilter = document.getElementById('priceFilter');
+        const priceValue = document.getElementById('priceValue');
+        const sortFilter = document.getElementById('sortFilter');
+        const itemsPerPageSelect = document.getElementById('itemsPerPage');
+        const searchBox = document.getElementById('searchBox');
+
+        // ゲームカードを生成する関数
+        function createGameCard(game) {
+            return `
+                <div class="game-card" data-game-id="${game.id}" onclick="goToGameDetail(${game.id}, event)">
+                    <div class="game-image">${game.icon}</div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.name}</h3>
+                        <p class="game-platform">${game.platform}</p>
+                        <div class="game-rating">
+                            <span class="stars">${game.stars}</span>
+                            <span>(${game.rating})</span>
+                        </div>
+                        <div class="game-price">¥${game.price.toLocaleString()}</div>
+                        <button class="add-to-cart" onclick="addToCart(${game.id}, event)">カートに追加</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ゲームを表示する関数
+        function displayGames() {
+            showLoading(true);
+            
+            setTimeout(() => {
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const gamesToShow = filteredGames.slice(startIndex, endIndex);
+                
+                gameGrid.innerHTML = gamesToShow.map(createGameCard).join('');
+                updatePagination();
+                updatePageInfo();
+                showLoading(false);
+            }, 300);
+        }
+
+        // ページネーションを更新する関数
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredGames.length / itemsPerPage);
+            pagination.innerHTML = '';
+
+            // 前へボタン
+            const prevButton = document.createElement('li');
+            prevButton.innerHTML = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>‹ 前へ</button>`;
+            pagination.appendChild(prevButton);
+
+            // ページ番号
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+
+            if (startPage > 1) {
+                const firstPage = document.createElement('li');
+                firstPage.innerHTML = `<button onclick="goToPage(1)">1</button>`;
+                pagination.appendChild(firstPage);
+                
+                if (startPage > 2) {
+                    const dots = document.createElement('li');
+                    dots.innerHTML = '<span>...</span>';
+                    pagination.appendChild(dots);
+                }
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('li');
+                pageButton.innerHTML = `<button onclick="goToPage(${i})" ${i === currentPage ? 'class="active"' : ''}>${i}</button>`;
+                pagination.appendChild(pageButton);
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const dots = document.createElement('li');
+                    dots.innerHTML = '<span>...</span>';
+                    pagination.appendChild(dots);
+                }
+                
+                const lastPage = document.createElement('li');
+                lastPage.innerHTML = `<button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+                pagination.appendChild(lastPage);
+            }
+
+            // 次へボタン
+            const nextButton = document.createElement('li');
+            nextButton.innerHTML = `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>次へ ›</button>`;
+            pagination.appendChild(nextButton);
+        }
+
+        // ページ情報を更新する関数
+        function updatePageInfo() {
+            const startIndex = (currentPage - 1) * itemsPerPage + 1;
+            const endIndex = Math.min(currentPage * itemsPerPage, filteredGames.length);
+            pageInfo.textContent = `${startIndex}-${endIndex} / ${filteredGames.length}件`;
+        }
+
+        // ページ移動関数
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredGames.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                displayGames();
+            }
+        }
+
+        // フィルタリング関数
+        function applyFilters() {
+            const category = categoryFilter.value;
+            const platform = platformFilter.value;
+            const maxPrice = parseInt(priceFilter.value);
+            const sortBy = sortFilter.value;
+            const searchTerm = searchBox.value.toLowerCase();
+
+            filteredGames = gameDatabase.filter(game => {
+                return (!category || game.category === category) &&
+                       (!platform || game.platform === platform) &&
+                       (game.price <= maxPrice) &&
+                       (!searchTerm || game.name.toLowerCase().includes(searchTerm));
+            });
+
+            // ソート
+            switch (sortBy) {
+                case 'name':
+                    filteredGames.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-asc':
+                    filteredGames.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filteredGames.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredGames.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    filteredGames.sort((a, b) => b.id - a.id);
+                    break;
+            }
+
+            currentPage = 1;
+            displayGames();
+        }
+
+        // ローディング表示/非表示
+        function showLoading(show) {
+            loading.style.display = show ? 'block' : 'none';
+            gameGrid.style.display = show ? 'none' : 'grid';
+        }
+
+        // ゲーム詳細ページに移動する関数
+        function goToGameDetail(gameId, event) {
+            // カートボタンのクリックイベントが伝播しないようにする
+            if (event && event.target.classList.contains('add-to-cart')) {
+                return;
+            }
+            window.location.href = `game-detail.html?id=${gameId}`;
+        }
+
+        // カートに追加する関数
+        function addToCart(gameId, event) {
+            // イベントの伝播を停止（カードのクリックイベントが発火しないようにする）
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            // cart.jsのCartSystemを使用
+            if (window.cartSystem) {
+                const success = window.cartSystem.addToCart(gameId);
+                
+                if (success) {
+                    // ボタンのビジュアルフィードバック
+                    const button = document.querySelector(`[data-game-id="${gameId}"] .add-to-cart`);
+                    if (button) {
+                        const originalText = button.textContent;
+                        const originalBg = button.style.backgroundColor;
+                        
+                        button.textContent = '追加しました!';
+                        button.style.backgroundColor = '#28a745';
+                        
+                        setTimeout(() => {
+                            button.textContent = originalText;
+                            button.style.backgroundColor = originalBg || '#28a745';
+                        }, 1500);
+                    }
+                }
+            } else {
+                // フォールバック（cart.jsが読み込まれていない場合）
+                console.error('CartSystem is not available');
+                alert('カートシステムの読み込みに失敗しました。ページを再読み込みしてください。');
+            }
+        }
+
+        // URLパラメータからカテゴリを取得
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // イベントリスナーの設定
+        document.addEventListener('DOMContentLoaded', function() {
+            // URLパラメータからカテゴリを設定
+            const categoryFromUrl = getUrlParameter('category');
+            if (categoryFromUrl) {
+                categoryFilter.value = categoryFromUrl;
+            }
+
+            // フィルターのイベントリスナー
+            categoryFilter.addEventListener('change', applyFilters);
+            platformFilter.addEventListener('change', applyFilters);
+            priceFilter.addEventListener('input', function() {
+                priceValue.textContent = parseInt(this.value).toLocaleString();
+            });
+            priceFilter.addEventListener('change', applyFilters);
+            sortFilter.addEventListener('change', applyFilters);
+            searchBox.addEventListener('input', applyFilters);
+
+            // 表示件数変更
+            itemsPerPageSelect.addEventListener('change', function() {
+                itemsPerPage = parseInt(this.value);
+                currentPage = 1;
+                displayGames();
+            });
+
+            // 初期表示
+            applyFilters(); // URLパラメータを反映するためapplyFiltersを呼び出し
+        });
+    </script>
+</body>
+</html>

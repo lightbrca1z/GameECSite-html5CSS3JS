@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サポート - GameHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ヘッダー */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .nav-item a:hover {
+            color: #007bff;
+            background: #f8f9fa;
+        }
+
+        .nav-item a.active {
+            color: #007bff;
+            background: #e3f2fd;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .cart-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background: #0056b3;
+        }
+
+        /* メインコンテンツ */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* サポートカテゴリ */
+        .support-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .support-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+            border-color: #007bff;
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #007bff;
+        }
+
+        .support-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .support-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .support-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .support-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* よくある質問 */
+        .faq-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .faq-search {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .faq-search input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-search input:focus {
+            border-color: #007bff;
+        }
+
+        .faq-search::after {
+            content: '🔍';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+
+        .faq-question h3 {
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #007bff;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .faq-answer p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* お問い合わせフォーム */
+        .contact-section {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item-icon {
+            background: #007bff;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-item-content h4 {
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item-content p {
+            color: #666;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* ライブチャット */
+        .live-chat {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #007bff;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,123,255,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .live-chat:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(0,123,255,0.4);
+        }
+
+        .live-chat-icon {
+            font-size: 1.5rem;
+        }
+
+        /* ステータス表示 */
+        .status-section {
+            text-align: center;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .status-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-description {
+            opacity: 0.9;
+        }
+
+        /* フッター */
+        .footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+        }
+
+        /* ナビメニューのレスポンシブ調整 */
+        @media (max-width: 1200px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .nav-menu {
+                gap: 1.2rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-menu {
+                gap: 0.8rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                min-width: 250px;
+            }
+
+            .main {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .support-categories {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .live-chat {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .live-chat-icon {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-section {
+                padding: 2rem 1rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">GameHub</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">ホーム</a></li>
+                <li class="nav-item"><a href="games.html">ゲーム</a></li>
+                <li class="nav-item"><a href="categories.html">カテゴリ</a></li>
+                <li class="nav-item"><a href="sale.html">セール</a></li>
+                <li class="nav-item"><a href="support.html" class="active">サポート</a></li>
+            </ul>
+            <div class="nav-actions">
+                <input type="text" class="search-box" placeholder="ゲームを検索...">
+                <div class="auth-section">
+                    <!-- 認証情報はJavaScriptで動的に更新 -->
+                </div>
+                <button class="cart-btn">🛒 カート (0)</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <h1 class="page-title">サポートセンター</h1>
+        <p class="page-subtitle">お困りのことがございましたら、お気軽にお問い合わせください</p>
+
+        <!-- サービス状況 -->
+        <div class="status-section">
+            <div class="status-icon">✅</div>
+            <h2 class="status-title">すべてのサービスが正常に稼働中</h2>
+            <p class="status-description">GameHubのすべてのサービスは正常に動作しています</p>
+        </div>
+
+        <!-- サポートカテゴリ -->
+        <div class="support-categories">
+            <div class="support-card" onclick="scrollToSection('faq')">
+                <div class="support-icon">❓</div>
+                <h3 class="support-title">よくある質問</h3>
+                <p class="support-description">お客様からよく寄せられる質問とその回答をご覧いただけます。</p>
+                <button class="support-button">FAQ を見る</button>
+            </div>
+
+            <div class="support-card" onclick="scrollToSection('contact')">
+                <div class="support-icon">📧</div>
+                <h3 class="support-title">お問い合わせ</h3>
+                <p class="support-description">専門スタッフがお客様のご質問にお答えいたします。</p>
+                <button class="support-button">問い合わせる</button>
+            </div>
+
+            <div class="support-card" onclick="openLiveChat()">
+                <div class="support-icon">💬</div>
+                <h3 class="support-title">ライブチャット</h3>
+                <p class="support-description">リアルタイムでサポートスタッフとチャットができます。</p>
+                <button class="support-button">チャット開始</button>
+            </div>
+
+            <div class="support-card" onclick="openDownloads()">
+                <div class="support-icon">📥</div>
+                <h3 class="support-title">ダウンロード</h3>
+                <p class="support-description">ゲームランチャーやマニュアルをダウンロードできます。</p>
+                <button class="support-button">ダウンロード</button>
+            </div>
+
+            <div class="support-card" onclick="openRefund()">
+                <div class="support-icon">💰</div>
+                <h3 class="support-title">返金・交換</h3>
+                <p class="support-description">購入したゲームの返金や交換についてご案内します。</p>
+                <button class="support-button">詳細を見る</button>
+            </div>
+
+            <div class="support-card" onclick="openTechnical()">
+                <div class="support-icon">🔧</div>
+                <h3 class="support-title">技術サポート</h3>
+                <p class="support-description">ゲームの動作に関する技術的な問題を解決します。</p>
+                <button class="support-button">サポート依頼</button>
+            </div>
+        </div>
+
+        <!-- よくある質問 -->
+        <div class="faq-section" id="faq">
+            <h2 class="section-title">よくある質問</h2>
+            <div class="faq-search">
+                <input type="text" placeholder="質問を検索..." id="faqSearch">
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>購入したゲームはどこからダウンロードできますか？</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>購入したゲームは、マイライブラリページからダウンロードできます。ログイン後、ヘッダーの「ライブラリ」をクリックしてください。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>返金はできますか？</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>購入から14日以内で、プレイ時間が2時間未満の場合、返金が可能です。詳細は返金ポリシーをご確認ください。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>ゲームが起動しません</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>まず、システム要件を満たしているかご確認ください。それでも解決しない場合は、グラフィックドライバーの更新をお試しください。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>アカウントのパスワードを忘れました</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ログインページの「パスワードを忘れた方」をクリックし、登録されたメールアドレスを入力してください。パスワードリセットのメールをお送りします。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>複数のデバイスでプレイできますか？</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>はい、同じアカウントで最大5台のデバイスでゲームをプレイできます。クラウドセーブ機能により、進行状況は自動的に同期されます。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>セール情報はどこで確認できますか？</h3>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>最新のセール情報は「セール」ページでご確認いただけます。また、メールニュースレターにご登録いただくと、特別なセール情報をいち早くお届けします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- お問い合わせセクション -->
+        <div class="contact-section" id="contact">
+            <h2 class="section-title">お問い合わせ</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-content">
+                            <h4>電話サポート</h4>
+                            <p>0120-123-456<br>平日 9:00-18:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div class="contact-item-content">
+                            <h4>メールサポート</h4>
+                            <p>support@gamehub.com<br>24時間以内に返信</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">💬</div>
+                        <div class="contact-item-content">
+                            <h4>ライブチャット</h4>
+                            <p>リアルタイムサポート<br>平日 9:00-21:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🏢</div>
+                        <div class="contact-item-content">
+                            <h4>本社所在地</h4>
+                            <p>東京都渋谷区〇〇1-2-3<br>GameHubビル</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="name">お名前 *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">お問い合わせ種別</label>
+                        <select id="category" name="category">
+                            <option value="general">一般的な質問</option>
+                            <option value="technical">技術的な問題</option>
+                            <option value="billing">請求・支払い</option>
+                            <option value="refund">返金・交換</option>
+                            <option value="account">アカウント</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">件名 *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">お問い合わせ内容 *</label>
+                        <textarea id="message" name="message" required placeholder="詳細をお聞かせください..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">送信する</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ライブチャットボタン -->
+    <div class="live-chat" onclick="openLiveChat()">
+        <span class="live-chat-icon">💬</span>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GameHub</h3>
+                <ul>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">採用情報</a></li>
+                    <li><a href="#">プレスリリース</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サービス</h3>
+                <ul>
+                    <li><a href="games.html">ゲーム一覧</a></li>
+                    <li><a href="sale.html">セール情報</a></li>
+                    <li><a href="#">プリオーダー</a></li>
+                    <li><a href="#">ギフトカード</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サポート</h3>
+                <ul>
+                    <li><a href="support.html">ヘルプセンター</a></li>
+                    <li><a href="#">返品・交換</a></li>
+                    <li><a href="#">配送について</a></li>
+                    <li><a href="#">よくある質問</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>フォローする</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GameHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        let cartCount = 0;
+        const cartBtn = document.querySelector('.cart-btn');
+
+        // FAQの開閉機能
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // 他のFAQを閉じる
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // クリックされたFAQを開く（閉じる）
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // FAQ検索機能
+        function searchFAQ() {
+            const searchTerm = document.getElementById('faqSearch').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // セクションにスクロール
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ライブチャットを開く
+        function openLiveChat() {
+            alert('ライブチャットを開始します。\n\n実際のサイトでは、ここでチャットウィンドウが開きます。');
+        }
+
+        // ダウンロードページを開く
+        function openDownloads() {
+            alert('ダウンロードページに移動します。\n\nゲームランチャーやマニュアルをダウンロードできます。');
+        }
+
+        // 返金ページを開く
+        function openRefund() {
+            alert('返金・交換ページに移動します。\n\n返金ポリシーと手続き方法をご確認いただけます。');
+        }
+
+        // 技術サポートページを開く
+        function openTechnical() {
+            alert('技術サポートページに移動します。\n\nシステム診断ツールをご利用いただけます。');
+        }
+
+        // お問い合わせフォーム送信
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const category = document.getElementById('category').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // 実際のサイトでは、ここでサーバーにデータを送信
+            alert(`お問い合わせを受け付けました。\n\nお名前: ${name}\nメール: ${email}\n件名: ${subject}\n\n24時間以内にご返信いたします。`);
+            
+            // フォームをリセット
+            event.target.reset();
+        }
+
+        // ページ読み込み時の処理
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ検索機能
+            const faqSearch = document.getElementById('faqSearch');
+            faqSearch.addEventListener('input', searchFAQ);
+
+            // 検索機能
+            const searchBox = document.querySelector('.search-box');
+            searchBox.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    const searchTerm = this.value.trim();
+                    if (searchTerm) {
+                        window.location.href = `games.html?search=${encodeURIComponent(searchTerm)}`;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

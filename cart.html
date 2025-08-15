@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ショッピングカート - GameHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ヘッダー */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .nav-item a:hover {
+            color: #007bff;
+            background: #f8f9fa;
+        }
+
+        .nav-item a.active {
+            color: #007bff;
+            background: #e3f2fd;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .cart-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .cart-btn:hover {
+            background: #0056b3;
+        }
+
+        /* メインコンテンツ */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .breadcrumb {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* カートコンテナ */
+        #cartContainer {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 空のカート */
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-cart h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .empty-cart p {
+            color: #999;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .shop-button {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .shop-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,123,255,0.3);
+        }
+
+        /* カートヘッダー */
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .cart-header h2 {
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .clear-cart-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .clear-cart-btn:hover {
+            background: #c82333;
+        }
+
+        /* カートアイテム */
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto auto;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin: 0 -1rem;
+            padding: 1.5rem 1rem;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #666;
+        }
+
+        .item-details h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        .item-platform,
+        .item-category {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 0.5rem;
+        }
+
+        .item-quantity button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .item-quantity button:hover {
+            background: #0056b3;
+        }
+
+        .item-quantity button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .item-quantity span {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .item-price {
+            text-align: right;
+        }
+
+        .unit-price {
+            color: #666;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .total-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .item-actions {
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        /* カート サマリー */
+        .cart-summary {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border-top: 3px solid #007bff;
+        }
+
+        .summary-details {
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-row.discount {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding-top: 1rem;
+            border-top: 2px solid #ddd;
+            color: #007bff;
+        }
+
+        .checkout-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(40,167,69,0.3);
+        }
+
+        .continue-shopping {
+            text-align: center;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .continue-shopping:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        /* VIP バッジ */
+        .vip-badge {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        /* ローディング状態 */
+        .processing {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-spinner {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* フッター */
+        .footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+        }
+
+        /* ナビメニューのレスポンシブ調整 */
+        @media (max-width: 1200px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .nav-menu {
+                gap: 1.2rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-menu {
+                gap: 0.8rem;
+            }
+            
+            .nav-item a {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .search-box {
+                min-width: 200px;
+            }
+
+            .main {
+                padding: 1rem;
+            }
+
+            #cartContainer {
+                padding: 1rem;
+            }
+
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .item-image {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .item-quantity,
+            .item-price,
+            .item-actions {
+                grid-column: 1 / -1;
+                justify-self: center;
+                margin-top: 1rem;
+            }
+
+            .cart-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .cart-summary {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .item-quantity {
+                transform: scale(0.9);
+            }
+
+            .summary-row {
+                font-size: 1rem;
+            }
+
+            .summary-row.total {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">GameHub</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">ホーム</a></li>
+                <li class="nav-item"><a href="games.html">ゲーム</a></li>
+                <li class="nav-item"><a href="categories.html">カテゴリ</a></li>
+                <li class="nav-item"><a href="sale.html">セール</a></li>
+                <li class="nav-item"><a href="support.html">サポート</a></li>
+            </ul>
+            <div class="nav-actions">
+                <input type="text" class="search-box" placeholder="ゲームを検索...">
+                <div class="auth-section">
+                    <!-- 認証情報はJavaScriptで動的に更新 -->
+                </div>
+                <button class="cart-btn">🛒 カート (0)</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <div class="breadcrumb">
+            <a href="index.html">ホーム</a> > <span>ショッピングカート</span>
+        </div>
+
+        <div id="cartContainer">
+            <!-- カート内容はJavaScriptで動的に生成 -->
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h2>カートは空です</h2>
+                <p>お気に入りのゲームを見つけてカートに追加しましょう！</p>
+                <a href="games.html" class="shop-button">ゲームを探す</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ローディングオーバーレイ -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>処理中...</p>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GameHub</h3>
+                <ul>
+                    <li><a href="#">会社概要</a></li>
+                    <li><a href="#">採用情報</a></li>
+                    <li><a href="#">プレスリリース</a></li>
+                    <li><a href="#">お問い合わせ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サービス</h3>
+                <ul>
+                    <li><a href="games.html">ゲーム一覧</a></li>
+                    <li><a href="sale.html">セール情報</a></li>
+                    <li><a href="#">プリオーダー</a></li>
+                    <li><a href="#">ギフトカード</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>サポート</h3>
+                <ul>
+                    <li><a href="support.html">ヘルプセンター</a></li>
+                    <li><a href="#">返品・交換</a></li>
+                    <li><a href="#">配送について</a></li>
+                    <li><a href="#">よくある質問</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>フォローする</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GameHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // ページ読み込み時の処理
+        document.addEventListener('DOMContentLoaded', function() {
+            // 非ログイン時でもカートページにアクセス可能
+            // ただし、決済時にはログインが必要であることを案内
+
+            // 検索機能
+            const searchBox = document.querySelector('.search-box');
+            searchBox.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    const searchTerm = this.value.trim();
+                    if (searchTerm) {
+                        window.location.href = `games.html?search=${encodeURIComponent(searchTerm)}`;
+                    }
+                }
+            });
+        });
+
+        // カスタムカートシステム拡張（cart.htmlページ専用）
+        if (window.cartSystem) {
+            // 元のcheckout関数を拡張
+            const originalCheckout = window.cartSystem.checkout;
+            window.cartSystem.checkout = function() {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                loadingOverlay.style.display = 'flex';
+                
+                // 元のcheckout関数を呼び出し
+                originalCheckout.call(this);
+                
+                // ローディングを非表示にする
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 3000);
+            };
+        }
+
+        // 数量変更時のアニメーション
+        function animateQuantityChange(element) {
+            element.style.transform = 'scale(1.2)';
+            element.style.transition = 'transform 0.2s ease';
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // カートアイテム削除時の確認
+        const originalRemoveFromCart = window.cartSystem ? window.cartSystem.removeFromCart : null;
+        if (window.cartSystem && originalRemoveFromCart) {
+            window.cartSystem.removeFromCart = function(gameId) {
+                const item = this.cart[gameId];
+                if (item && confirm(`${item.game.name}をカートから削除しますか？`)) {
+                    originalRemoveFromCart.call(this, gameId);
+                }
+            };
+        }
+
+        // カートクリア時の確認
+        const originalClearCart = window.cartSystem ? window.cartSystem.clearCart : null;
+        if (window.cartSystem && originalClearCart) {
+            window.cartSystem.clearCart = function() {
+                if (Object.keys(this.cart).length > 0 && confirm('カート内の全ての商品を削除しますか？')) {
+                    originalClearCart.call(this);
+                    authSystem.showMessage('カートを空にしました', 'info');
+                }
+            };
+        }
+    </script>
+</body>
+</html>

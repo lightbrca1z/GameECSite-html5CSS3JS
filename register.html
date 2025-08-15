@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規登録 - GameHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .register-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 700px;
+        }
+
+        .register-left {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-left::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .register-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-large {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .benefit-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .benefit-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .benefit-icon {
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .register-right {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40,167,69,0.1);
+        }
+
+        .form-group.invalid input {
+            border-color: #dc3545;
+        }
+
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.25rem;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #dc3545; width: 25%; }
+        .strength-fair { background: #ffc107; width: 50%; }
+        .strength-good { background: #28a745; width: 75%; }
+        .strength-strong { background: #007bff; width: 100%; }
+
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .terms-group input[type="checkbox"] {
+            margin-top: 0.25rem;
+            width: auto;
+        }
+
+        .terms-text {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .terms-text a {
+            color: #28a745;
+            text-decoration: none;
+        }
+
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(40,167,69,0.3);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #999;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            font-size: 0.9rem;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #218838;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+
+        .back-home:hover {
+            color: white;
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                min-height: auto;
+            }
+
+            .register-left {
+                padding: 2rem;
+                min-height: 200px;
+            }
+
+            .welcome-title {
+                font-size: 2rem;
+            }
+
+            .logo-large {
+                font-size: 3rem;
+            }
+
+            .benefit-list {
+                display: none;
+            }
+
+            .register-right {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .back-home {
+                position: fixed;
+                top: 1rem;
+                left: 1rem;
+            }
+        }
+
+        /* エラーメッセージ */
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .field-error {
+            font-size: 0.8rem;
+            color: #dc3545;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        /* ローディング状態 */
+        .loading {
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← ホームに戻る</a>
+    
+    <div class="register-container">
+        <div class="register-left">
+            <div class="register-left-content">
+                <h1 class="welcome-title">GameHub</h1>
+                <p class="welcome-subtitle">今すぐ参加して特典をゲット！</p>
+                <ul class="benefit-list">
+                    <li>
+                        <div class="benefit-icon">🎁</div>
+                        <span>新規登録で500円クーポン</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">💎</div>
+                        <span>VIP会員へのアップグレード</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">🛒</div>
+                        <span>個人専用カート機能</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">📊</div>
+                        <span>購入履歴の管理</span>
+                    </li>
+                    <li>
+                        <div class="benefit-icon">🔔</div>
+                        <span>セール情報の優先配信</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="register-right">
+            <div class="form-header">
+                <h2 class="form-title">新規登録</h2>
+                <p class="form-subtitle">アカウントを作成してGameHubを始めましょう</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form class="register-form" id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <span class="form-icon">👤</span>
+                        <input type="text" id="firstName" placeholder="姓" required>
+                        <div class="field-error" id="firstNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <span class="form-icon">👤</span>
+                        <input type="text" id="lastName" placeholder="名" required>
+                        <div class="field-error" id="lastNameError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-icon">📧</span>
+                    <input type="email" id="email" placeholder="メールアドレス" required>
+                    <div class="field-error" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-icon">🔒</span>
+                    <input type="password" id="password" placeholder="パスワード" required>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">パスワード強度: なし</div>
+                    </div>
+                    <div class="field-error" id="passwordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-icon">🔒</span>
+                    <input type="password" id="confirmPassword" placeholder="パスワード確認" required>
+                    <div class="field-error" id="confirmPasswordError"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <span class="form-icon">🎂</span>
+                        <input type="date" id="birthDate" required>
+                        <div class="field-error" id="birthDateError"></div>
+                    </div>
+                    <div class="form-group">
+                        <span class="form-icon">⚧</span>
+                        <select id="gender" required>
+                            <option value="">性別を選択</option>
+                            <option value="male">男性</option>
+                            <option value="female">女性</option>
+                            <option value="other">その他</option>
+                            <option value="prefer-not-to-say">回答しない</option>
+                        </select>
+                        <div class="field-error" id="genderError"></div>
+                    </div>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms" class="terms-text">
+                        <a href="#" onclick="showTerms()">利用規約</a>および<a href="#" onclick="showPrivacy()">プライバシーポリシー</a>に同意します
+                    </label>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="agreeNewsletter">
+                    <label for="agreeNewsletter" class="terms-text">
+                        セール情報やニュースレターの配信を希望します（任意）
+                    </label>
+                </div>
+
+                <button type="submit" class="register-btn" id="registerBtn">アカウントを作成</button>
+            </form>
+
+            <div class="divider">
+                <span>または</span>
+            </div>
+
+            <div class="login-link">
+                既にアカウントをお持ちの方は<br>
+                <a href="login.html">ログインはこちら</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // フォームバリデーション
+        const validators = {
+            firstName: (value) => value.length >= 1 ? null : '姓を入力してください',
+            lastName: (value) => value.length >= 1 ? null : '名を入力してください',
+            email: (value) => {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!value) return 'メールアドレスを入力してください';
+                if (!emailRegex.test(value)) return '正しいメールアドレスを入力してください';
+                return null;
+            },
+            password: (value) => {
+                if (!value) return 'パスワードを入力してください';
+                if (value.length < 6) return 'パスワードは6文字以上で入力してください';
+                return null;
+            },
+            confirmPassword: (value, form) => {
+                const password = form.password.value;
+                if (!value) return 'パスワード確認を入力してください';
+                if (value !== password) return 'パスワードが一致しません';
+                return null;
+            },
+            birthDate: (value) => {
+                if (!value) return '生年月日を選択してください';
+                const age = new Date().getFullYear() - new Date(value).getFullYear();
+                if (age < 13) return '13歳以上である必要があります';
+                return null;
+            },
+            gender: (value) => value ? null : '性別を選択してください'
+        };
+
+        // パスワード強度チェック
+        function checkPasswordStrength(password) {
+            let score = 0;
+            let feedback = '';
+            
+            if (password.length >= 8) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/\d/.test(password)) score++;
+            if (/[^a-zA-Z\d]/.test(password)) score++;
+            
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+            
+            switch (score) {
+                case 0:
+                case 1:
+                    strengthFill.className = 'strength-fill strength-weak';
+                    feedback = 'パスワード強度: 弱い';
+                    break;
+                case 2:
+                case 3:
+                    strengthFill.className = 'strength-fill strength-fair';
+                    feedback = 'パスワード強度: 普通';
+                    break;
+                case 4:
+                    strengthFill.className = 'strength-fill strength-good';
+                    feedback = 'パスワード強度: 良い';
+                    break;
+                case 5:
+                    strengthFill.className = 'strength-fill strength-strong';
+                    feedback = 'パスワード強度: とても強い';
+                    break;
+            }
+            
+            strengthText.textContent = feedback;
+            return score;
+        }
+
+        // フィールドエラー表示
+        function showFieldError(fieldName, message) {
+            const field = document.getElementById(fieldName);
+            const errorElement = document.getElementById(fieldName + 'Error');
+            
+            if (message) {
+                field.parentElement.classList.add('invalid');
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            } else {
+                field.parentElement.classList.remove('invalid');
+                errorElement.classList.remove('show');
+            }
+        }
+
+        // フォーム送信処理
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {};
+            
+            // フォームデータを取得
+            ['firstName', 'lastName', 'email', 'password', 'confirmPassword', 'birthDate', 'gender'].forEach(field => {
+                data[field] = document.getElementById(field).value;
+            });
+            
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            const agreeNewsletter = document.getElementById('agreeNewsletter').checked;
+            
+            // バリデーション
+            let isValid = true;
+            Object.keys(validators).forEach(field => {
+                const error = validators[field](data[field], data);
+                showFieldError(field, error);
+                if (error) isValid = false;
+            });
+            
+            // 利用規約同意チェック
+            if (!agreeTerms) {
+                showError('利用規約とプライバシーポリシーに同意してください');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // ローディング状態
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.classList.add('loading');
+            registerBtn.textContent = '';
+            
+            // 登録処理をシミュレート
+            setTimeout(() => {
+                const fullName = `${data.firstName} ${data.lastName}`;
+                const result = authSystem.register(data.email, data.password, fullName);
+                
+                registerBtn.disabled = false;
+                registerBtn.classList.remove('loading');
+                registerBtn.textContent = 'アカウントを作成';
+                
+                if (result.success) {
+                    // 登録成功
+                    showSuccess(result.message);
+                    
+                    // ログインページにリダイレクト
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    // 登録失敗
+                    showError(result.message);
+                }
+            }, 1500);
+        });
+
+        // エラーメッセージ表示
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.remove('show');
+        }
+
+        // 成功メッセージ表示
+        function showSuccess(message) {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.classList.remove('show');
+        }
+
+        // パスワード強度チェックのイベントリスナー
+        document.getElementById('password').addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        // リアルタイムバリデーション
+        ['firstName', 'lastName', 'email', 'password', 'confirmPassword', 'birthDate', 'gender'].forEach(field => {
+            document.getElementById(field).addEventListener('blur', function() {
+                const formData = {};
+                ['firstName', 'lastName', 'email', 'password', 'confirmPassword', 'birthDate', 'gender'].forEach(f => {
+                    formData[f] = document.getElementById(f).value;
+                });
+                
+                if (validators[field]) {
+                    const error = validators[field](this.value, formData);
+                    showFieldError(field, error);
+                }
+            });
+        });
+
+        // 利用規約表示
+        function showTerms() {
+            alert('利用規約\n\n1. 本サービスを適切に利用してください\n2. 他のユーザーに迷惑をかけないでください\n3. 著作権を尊重してください\n4. アカウント情報は適切に管理してください\n\n詳細は実際のサイトの利用規約をご確認ください。');
+        }
+
+        // プライバシーポリシー表示
+        function showPrivacy() {
+            alert('プライバシーポリシー\n\n当社は、お客様の個人情報を適切に保護し、以下の目的でのみ使用いたします：\n\n• サービスの提供\n• サポートの提供\n• 重要なお知らせの配信\n• サービス改善のための分析\n\n詳細は実際のサイトのプライバシーポリシーをご確認ください。');
+        }
+
+        // ページ読み込み時の処理
+        document.addEventListener('DOMContentLoaded', function() {
+            // 既にログインしている場合はリダイレクト
+            if (authSystem && authSystem.isLoggedIn()) {
+                authSystem.showMessage('既にログインしています', 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+                return;
+            }
+            
+            // 今日から18歳の日付を設定（デフォルト値）
+            const eighteenYearsAgo = new Date();
+            eighteenYearsAgo.setFullYear(eighteenYearsAgo.getFullYear() - 18);
+            document.getElementById('birthDate').max = new Date().toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
